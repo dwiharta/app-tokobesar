@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Transaksi Pelanggan | SIM-PEL Toko Besar</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #eff6ff;
+            --secondary: #0f172a;
+            --accent: #f59e0b;
+            --accent-hover: #d97706;
+            --danger: #dc2626;
+            --danger-hover: #b91c1c;
+            --success: #10b981;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Top Navigation Menu Bar */
+        .navbar {
+            background-color: var(--secondary);
+            color: #ffffff;
+            padding: 12px 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #ffffff;
+        }
+
+        .school-logo-svg {
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .app-name {
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: #ffffff;
+            line-height: 1.2;
+        }
+
+        .school-name {
+            font-size: 0.75rem;
+            color: #94a3b8;
+            font-weight: 500;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            list-style: none;
+        }
+
+        .nav-link {
+            color: #cbd5e1;
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: #ffffff;
+            background-color: rgba(255, 255, 255, 0.12);
+        }
+
+        .nav-link.active {
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        /* Container Layout */
+        .container {
+            max-width: 1100px;
+            width: 100%;
+            margin: 24px auto;
+            padding: 0 16px;
+            flex: 1;
+        }
+
+        /* Page Banner Card */
+        .page-header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #ffffff;
+            padding: 24px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .header-title h2 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header-title p {
+            color: #94a3b8;
+            font-size: 0.875rem;
+        }
+
+        /* Stats Grid Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            padding: 18px 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .stat-content h4 {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-content .value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-top: 2px;
+        }
+
+        /* Form Card */
+        .form-card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+        }
+
+        .form-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        @media (min-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr 1.5fr 1fr;
+            }
+        }
+
+        .input-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .input-field label {
+            font-size: 0.825rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        input[type="date"],
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            outline: none;
+            transition: all 0.2s ease;
+            background-color: #ffffff;
+            color: var(--text-main);
+        }
+
+        input:focus, select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        /* Button Styling */
+        button {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-height: 42px;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .btn-save {
+            background-color: var(--primary);
+            width: 100%;
+        }
+
+        .btn-save:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-edit {
+            background-color: var(--accent);
+            padding: 6px 12px;
+            font-size: 0.825rem;
+            min-height: 34px;
+        }
+
+        .btn-edit:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .btn-delete {
+            background-color: var(--danger);
+            padding: 6px 12px;
+            font-size: 0.825rem;
+            min-height: 34px;
+        }
+
+        .btn-delete:hover {
+            background-color: var(--danger-hover);
+        }
+
+        .btn-print {
+            background-color: var(--success);
+            padding: 6px 12px;
+            font-size: 0.825rem;
+            min-height: 34px;
+        }
+
+        .btn-print:hover {
+            background-color: #059669;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 6px;
+        }
+
+        /* Table & Controls */
+        .table-header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .table-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .pagination-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-page {
+            background: #ffffff;
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            font-size: 0.825rem;
+            min-height: 34px;
+        }
+
+        .btn-page:hover:not(:disabled) {
+            background: var(--primary-light);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-page:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .page-info {
+            font-size: 0.825rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--card-bg);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+            -webkit-overflow-scrolling: touch;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            min-width: 650px;
+        }
+
+        th, td {
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+
+        th {
+            background-color: #1e293b;
+            color: #ffffff;
+            font-weight: 600;
+            letter-spacing: 0.025em;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background-color: #f8fafc;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 32px 16px;
+            font-size: 0.925rem;
+        }
+
+        /* Modal Nota Styling */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(15, 23, 42, 0.6);
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #ffffff;
+            width: 100%;
+            max-width: 450px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-header {
+            background: var(--secondary);
+            color: #ffffff;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            font-size: 1.05rem;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-size: 1.25rem;
+            cursor: pointer;
+            min-height: auto;
+            padding: 0;
+        }
+
+        .modal-body {
+            padding: 24px;
+            font-family: 'Courier New', Courier, monospace;
+            background: #fff;
+            color: #000;
+        }
+
+        .receipt-header {
+            text-align: center;
+            border-bottom: 2px dashed #cbd5e1;
+            padding-bottom: 12px;
+            margin-bottom: 12px;
+        }
+
+        .receipt-header h4 {
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        .receipt-header p {
+            font-size: 0.8rem;
+            color: #475569;
+        }
+
+        .receipt-info {
+            font-size: 0.85rem;
+            margin-bottom: 16px;
+        }
+
+        .receipt-info div {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 4px;
+        }
+
+        .receipt-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 16px;
+            font-size: 0.85rem;
+        }
+
+        .receipt-table th, .receipt-table td {
+            padding: 6px 8px;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+
+        .receipt-total {
+            border-top: 2px dashed #cbd5e1;
+            padding-top: 8px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+
+        .receipt-footer {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+
+        .modal-footer {
+            padding: 12px 20px;
+            background: #f8fafc;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        /* Print Media Styles */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printableNota, #printableNota * {
+                visibility: visible;
+            }
+            #printableNota {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: white;
+                padding: 0;
+            }
+            .modal-footer, .navbar, .page-header, .stats-grid, .form-card, .table-header-bar, .table-responsive, footer {
+                display: none !important;
+            }
+        }
+
+        /* Footer */
+        footer {
+            background-color: #ffffff;
+            border-top: 1px solid var(--border);
+            padding: 16px 24px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.825rem;
+            margin-top: auto;
+        }
+
+        /* Responsive Navigation */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                padding-top: 12px;
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .nav-container {
+                flex-wrap: wrap;
+            }
+
+            .nav-link {
+                width: 100%;
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="nav-brand">
+            <!-- Logo Sekolah (SVG Badge Vector Graphic) -->
+            <svg class="school-logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="48" fill="#1E293B" stroke="#3B82F6" stroke-width="4"/>
+                <polygon points="50,15 80,30 80,65 50,85 20,65 20,30" fill="#2563EB" opacity="0.8"/>
+                <path d="M50 28 L70 38 L50 48 L30 38 Z" fill="#F59E0B"/>
+                <rect x="36" y="50" width="28" height="18" rx="2" fill="#FFFFFF"/>
+                <path d="M42 54 H58 M42 59 H54" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="50" cy="74" r="4" fill="#10B981"/>
+            </svg>
+            <div class="brand-text">
+                <span class="app-name">SIM-PEL Toko Besar</span>
+                <span class="school-name">SMK PGRI 2 Ponorogo - LAB PWPB</span>
+            </div>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+
+        <!-- Menu Navigasi Utama -->
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="index.html" class="nav-link">🏠 Beranda</a></li>
+            <li><a href="index.html" class="nav-link">👥 Data Pelanggan</a></li>
+            <li><a href="transaksi.html" class="nav-link active">🛒 Transaksi</a></li>
+            <li><a href="#" class="nav-link">📊 Laporan</a></li>
+            <li><a href="#" class="nav-link">⚙️ Pengaturan</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="container">
+    <!-- Header Informasi Halaman -->
+    <div class="page-header">
+        <div class="header-title">
+            <h2>🛒 Manajemen Transaksi Penjualan</h2>
+            <p>Pengelolaan Data Belanja Pelanggan Terintegrasi Backend REST API & MySQL</p>
+        </div>
+    </div>
+
+    <!-- Ringkasan Statistik -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">📄</div>
+            <div class="stat-content">
+                <h4>Total Record Transaksi</h4>
+                <div class="value" id="stat-total-count">0</div>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">💰</div>
+            <div class="stat-content">
+                <h4>Total Omset Belanja</h4>
+                <div class="value" id="stat-total-omset">Rp 0</div>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">📈</div>
+            <div class="stat-content">
+                <h4>Rata-rata Transaksi</h4>
+                <div class="value" id="stat-rata-rata">Rp 0</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Form Input Tambah Transaksi -->
+    <div class="form-card">
+        <div class="form-title">➕ Form Input Transaksi Baru</div>
+        <div class="form-grid">
+            <div class="input-field">
+                <label for="tanggal">Tanggal Transaksi:</label>
+                <input type="date" id="tanggal" required>
+            </div>
+            <div class="input-field">
+                <label for="id_pelanggan">Pilih Pelanggan:</label>
+                <select id="id_pelanggan" required>
+                    <option value="">-- Loading Data Pelanggan... --</option>
+                </select>
+            </div>
+            <div class="input-field">
+                <label for="total_belanja">Total Belanja (Rp):</label>
+                <input type="number" id="total_belanja" placeholder="Contoh: 150000" min="0" step="1000" required autocomplete="off">
+            </div>
+        </div>
+        <button class="btn-save" onclick="simpanTransaksi()">💾 Simpan Transaksi Penjualan</button>
+    </div>
+
+    <!-- Controls & Tabel Transaksi -->
+    <div class="table-header-bar">
+        <div class="table-title">📋 Riwayat Transaksi</div>
+        <div class="pagination-controls">
+            <button class="btn-page" id="btn-prev" onclick="prevPage()">◀ Sebelumnya</button>
+            <span class="page-info" id="page-info">Halaman 1 dari 1</span>
+            <button class="btn-page" id="btn-next" onclick="nextPage()">Berikutnya ▶</button>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 12%;">ID Trx</th>
+                    <th style="width: 18%;">Tanggal</th>
+                    <th style="width: 35%;">Pelanggan</th>
+                    <th style="width: 20%;">Total Belanja</th>
+                    <th style="width: 15%;">Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="tabel-transaksi">
+                <!-- Data API akan di-render di sini -->
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal Cetak Nota -->
+<div class="modal" id="modalNota">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>🖨️ Cetak Nota Transaksi</h3>
+            <button class="close-modal" onclick="tutupModalNota()">&times;</button>
+        </div>
+        <div class="modal-body" id="printableNota">
+            <div class="receipt-header">
+                <h4>SIM-PEL TOKO BESAR</h4>
+                <p>SMK PGRI 2 Ponorogo - LAB PWPB</p>
+                <p>Jl. Jend. Sudirman No. 129 Ponorogo</p>
+            </div>
+            <div class="receipt-info">
+                <div><span>No. Transaksi:</span> <span id="nota-id">-</span></div>
+                <div><span>Tanggal:</span> <span id="nota-tanggal">-</span></div>
+                <div><span>Pelanggan:</span> <span id="nota-nama">-</span></div>
+                <div><span>Kota:</span> <span id="nota-kota">-</span></div>
+            </div>
+            <table class="receipt-table">
+                <thead>
+                    <tr>
+                        <th>Keterangan</th>
+                        <th style="text-align: right;">Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Pembelian Barang / Layanan Grosir</td>
+                        <td style="text-align: right;" id="nota-subtotal">Rp 0</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="receipt-total">
+                <span>TOTAL:</span>
+                <span id="nota-total">Rp 0</span>
+            </div>
+            <div class="receipt-footer">
+                <p>Terima Kasih atas Kunjungan Anda</p>
+                <p>Barang yang sudah dibeli tidak dapat ditukar/dikembalikan</p>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-page" onclick="tutupModalNota()">Batal</button>
+            <button class="btn-save" style="width: auto;" onclick="window.print()">🖨️ Cetak Sekarang</button>
+        </div>
+    </div>
+</div>
+
+<footer>
+    &copy; 2026 SIM-PEL Toko Besar - Modul Praktikum PWPB Kelas XII (Fase F) SMK PGRI 2 Ponorogo.
+</footer>
+
+<script>
+    // Toggle Mobile Navigation Menu
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+
+    menuToggle.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+    });
+
+    // Endpoint API URL
+    const apiTransaksiUrl = 'http://localhost:3000/api/transaksi';
+    const apiPelangganUrl = 'http://localhost:3000/api/pelanggan';
+
+    let currentPage = 1;
+    let totalPages = 1;
+    const limit = 20; // 20 data per halaman agar cepat & efisien
+
+    // Format Mata Uang Rupiah
+    function formatRupiah(number) {
+        return new Intl.NumberFormat('id-ID', {
+            style: 'currency',
+            currency: 'IDR',
+            maximumFractionDigits: 0
+        }).format(number);
+    }
+
+    // Helper sanitasi string untuk keamanan
+    function escapeHtml(str) {
+        if (!str) return '';
+        return String(str)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+    }
+
+    // Set tanggal default hari ini di form
+    document.getElementById('tanggal').valueAsDate = new Date();
+
+    // 1. Fetch Option list Pelanggan ke Select
+    async function loadDropdownPelanggan() {
+        const select = document.getElementById('id_pelanggan');
+        try {
+            const res = await fetch(apiPelangganUrl);
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const result = await res.json();
+
+            select.innerHTML = '<option value="">-- Pilih Pelanggan --</option>';
+            if (result.data && result.data.length > 0) {
+                result.data.forEach(p => {
+                    select.innerHTML += `<option value="${p.id_pelanggan}">[#${p.id_pelanggan}] ${escapeHtml(p.nama_pelanggan)} (${escapeHtml(p.kota)})</option>`;
+                });
+            } else {
+                select.innerHTML = '<option value="">(Belum ada data pelanggan)</option>';
+            }
+        } catch (err) {
+            console.error('Gagal mengambil dropdown pelanggan:', err);
+            select.innerHTML = '<option value="">❌ Gagal memuat data pelanggan</option>';
+        }
+    }
+
+    // 2. Fetch Statistik Ringkas
+    async function loadStats() {
+        try {
+            const res = await fetch(`${apiTransaksiUrl}/stats`);
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const result = await res.json();
+            if (result.success && result.data) {
+                document.getElementById('stat-total-count').innerText = Number(result.data.total_transaksi).toLocaleString('id-ID');
+                document.getElementById('stat-total-omset').innerText = formatRupiah(result.data.total_omset);
+                document.getElementById('stat-rata-rata').innerText = formatRupiah(result.data.rata_rata);
+            }
+        } catch (err) {
+            console.error('Gagal memuat statistik:', err);
+        }
+    }
+
+    // 3. READ: Mengambil Data Transaksi dengan Pagination
+    async function loadTransaksi(page = 1) {
+        const tbody = document.getElementById('tabel-transaksi');
+        try {
+            const response = await fetch(`${apiTransaksiUrl}?page=${page}&limit=${limit}`);
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            const result = await response.json();
+
+            tbody.innerHTML = '';
+
+            if (!result.data || result.data.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="empty-state">Belum ada data transaksi. Silakan tambah transaksi baru.</td></tr>`;
+                return;
+            }
+
+            currentPage = result.page;
+            totalPages = result.totalPages || 1;
+
+            document.getElementById('page-info').innerText = `Halaman ${currentPage} dari ${totalPages} (Total: ${result.totalRecords.toLocaleString('id-ID')} Trx)`;
+            document.getElementById('btn-prev').disabled = (currentPage <= 1);
+            document.getElementById('btn-next').disabled = (currentPage >= totalPages);
+
+            result.data.forEach(trx => {
+                const safeNama = escapeHtml(trx.nama_pelanggan || 'Pelanggan Tidak Ditemukan');
+                const safeKota = escapeHtml(trx.kota || '-');
+                const nominal = formatRupiah(trx.total_belanja);
+
+                tbody.innerHTML += `
+                    <tr>
+                        <td><strong>#${trx.id_transaksi}</strong></td>
+                        <td>${trx.tanggal}</td>
+                        <td>
+                            <strong>${safeNama}</strong>
+                            <div style="font-size:0.775rem; color:var(--text-muted);">ID Pelanggan: #${trx.id_pelanggan} (${safeKota})</div>
+                        </td>
+                        <td><strong style="color:var(--primary);">${nominal}</strong></td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-print" onclick="bukaNota(${trx.id_transaksi}, '${trx.tanggal}', '${safeNama}', '${safeKota}', ${trx.total_belanja})">🖨️ Nota</button>
+                                <button class="btn-edit" onclick="editTransaksi(${trx.id_transaksi}, '${trx.tanggal}', ${trx.id_pelanggan}, ${trx.total_belanja})">✏️ Edit</button>
+                                <button class="btn-delete" onclick="hapusTransaksi(${trx.id_transaksi})">🗑️ Hapus</button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+        } catch (error) {
+            console.error('Gagal memuat data transaksi:', error);
+            tbody.innerHTML = `<tr><td colspan="5" class="empty-state" style="color: var(--danger);">❌ Gagal terhubung ke Backend API Server (http://localhost:3000).</td></tr>`;
+        }
+    }
+
+    // Controls Pagination
+    function prevPage() {
+        if (currentPage > 1) {
+            loadTransaksi(currentPage - 1);
+        }
+    }
+
+    function nextPage() {
+        if (currentPage < totalPages) {
+            loadTransaksi(currentPage + 1);
+        }
+    }
+
+    // 4. CREATE: Simpan Transaksi Baru (POST)
+    async function simpanTransaksi() {
+        const tanggal = document.getElementById('tanggal').value;
+        const id_pelanggan = document.getElementById('id_pelanggan').value;
+        const total_belanja = document.getElementById('total_belanja').value;
+
+        if (!tanggal || !id_pelanggan || !total_belanja) {
+            alert('Semua field (Tanggal, Pelanggan, dan Total Belanja) wajib diisi!');
+            return;
+        }
+
+        try {
+            const response = await fetch(apiTransaksiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    tanggal,
+                    id_pelanggan: parseInt(id_pelanggan),
+                    total_belanja: parseFloat(total_belanja)
+                })
+            });
+
+            const resData = await response.json();
+
+            if (response.ok) {
+                document.getElementById('total_belanja').value = '';
+                loadTransaksi(1);
+                loadStats();
+            } else {
+                alert(`Gagal menyimpan transaksi: ${resData.message || 'Terjadi kesalahan'}`);
+            }
+        } catch (error) {
+            console.error('Gagal menyimpan transaksi:', error);
+            alert('Gagal terhubung ke server saat menyimpan data.');
+        }
+    }
+
+    // 5. UPDATE: Ubah Data Transaksi (PUT)
+    async function editTransaksi(id, tanggal_lama, id_pelanggan_lama, total_lama) {
+        const total_baru = prompt(`Ubah Total Belanja Transaksi #${id}:`, total_lama);
+        if (total_baru === null) return;
+
+        if (isNaN(total_baru) || total_baru.trim() === '') {
+            alert('Total belanja harus berupa angka!');
+            return;
+        }
+
+        try {
+            const response = await fetch(`${apiTransaksiUrl}/${id}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    tanggal: tanggal_lama,
+                    id_pelanggan: id_pelanggan_lama,
+                    total_belanja: parseFloat(total_baru)
+                })
+            });
+
+            const resData = await response.json();
+
+            if (response.ok) {
+                loadTransaksi(currentPage);
+                loadStats();
+            } else {
+                alert(`Gagal mengubah data: ${resData.message || 'Terjadi kesalahan'}`);
+            }
+        } catch (error) {
+            console.error('Gagal mengubah transaksi:', error);
+            alert('Gagal terhubung ke server saat memperbarui data.');
+        }
+    }
+
+    // 6. DELETE: Hapus Data Transaksi (DELETE)
+    async function hapusTransaksi(id) {
+        if (confirm(`Yakin ingin menghapus Transaksi ID #${id}?`)) {
+            try {
+                const response = await fetch(`${apiTransaksiUrl}/${id}`, { method: 'DELETE' });
+                const resData = await response.json();
+
+                if (response.ok) {
+                    loadTransaksi(currentPage);
+                    loadStats();
+                } else {
+                    alert(`Gagal menghapus: ${resData.message || 'Terjadi kesalahan'}`);
+                }
+            } catch (error) {
+                console.error('Gagal menghapus transaksi:', error);
+                alert('Gagal terhubung ke server saat menghapus data.');
+            }
+        }
+    }
+
+    // 7. CETAK NOTA: Fungsi Modal Cetak Nota
+    function bukaNota(id, tanggal, nama, kota, total) {
+        document.getElementById('nota-id').innerText = '#' + id;
+        document.getElementById('nota-tanggal').innerText = tanggal;
+        document.getElementById('nota-nama').innerText = nama;
+        document.getElementById('nota-kota').innerText = kota;
+        document.getElementById('nota-subtotal').innerText = formatRupiah(total);
+        document.getElementById('nota-total').innerText = formatRupiah(total);
+        
+        document.getElementById('modalNota').classList.add('active');
+    }
+
+    function tutupModalNota() {
+        document.getElementById('modalNota').classList.remove('active');
+    }
+
+    // Inisialisasi awal saat halaman dibuka
+    loadDropdownPelanggan();
+    loadStats();
+    loadTransaksi(1);
+</script>
+
+</body>
+</html>

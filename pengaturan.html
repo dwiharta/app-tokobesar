@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIP - Pengaturan Sistem | SMK PGRI 2 Ponorogo</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #eff6ff;
+            --secondary: #0f172a;
+            --accent: #f59e0b;
+            --accent-hover: #d97706;
+            --danger: #dc2626;
+            --danger-hover: #b91c1c;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Top Navigation Menu Bar */
+        .navbar {
+            background-color: var(--secondary);
+            color: #ffffff;
+            padding: 12px 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #ffffff;
+        }
+
+        .school-logo-svg {
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .app-name {
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: #ffffff;
+            line-height: 1.2;
+        }
+
+        .school-name {
+            font-size: 0.75rem;
+            color: #94a3b8;
+            font-weight: 500;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            list-style: none;
+        }
+
+        .nav-link {
+            color: #cbd5e1;
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: #ffffff;
+            background-color: rgba(255, 255, 255, 0.12);
+        }
+
+        .nav-link.active {
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        /* Container Layout */
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            margin: 24px auto;
+            padding: 0 16px;
+            flex: 1;
+        }
+
+        /* Page Banner Card */
+        .page-header {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: #ffffff;
+            padding: 24px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .header-title h2 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header-title p {
+            color: #94a3b8;
+            font-size: 0.875rem;
+        }
+
+        /* Form Card */
+        .form-card {
+            background: var(--card-bg);
+            padding: 24px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+        }
+
+        .form-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.925rem;
+            outline: none;
+            transition: all 0.2s ease;
+            background-color: #ffffff;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        button {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-height: 42px;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .btn-save {
+            background-color: var(--primary);
+        }
+
+        .btn-save:hover {
+            background-color: var(--primary-dark);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #ffffff;
+            border-top: 1px solid var(--border);
+            padding: 16px 24px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.825rem;
+            margin-top: auto;
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                padding-top: 12px;
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            .nav-menu.active {
+                display: flex;
+            }
+            .nav-container {
+                flex-wrap: wrap;
+            }
+            .nav-link {
+                width: 100%;
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="nav-brand">
+            <svg class="school-logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="48" fill="#1E293B" stroke="#3B82F6" stroke-width="4"/>
+                <polygon points="50,15 80,30 80,65 50,85 20,65 20,30" fill="#2563EB" opacity="0.8"/>
+                <path d="M50 28 L70 38 L50 48 L30 38 Z" fill="#F59E0B"/>
+                <rect x="36" y="50" width="28" height="18" rx="2" fill="#FFFFFF"/>
+                <path d="M42 54 H58 M42 59 H54" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="50" cy="74" r="4" fill="#10B981"/>
+            </svg>
+            <div class="brand-text">
+                <span class="app-name">SIM-PEL Toko Besar</span>
+                <span class="school-name">SMK PGRI 2 Ponorogo - LAB PWPB</span>
+            </div>
+        </a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="index.html" class="nav-link">🏠 Beranda</a></li>
+            <li><a href="pelanggan.html" class="nav-link">👥 Data Pelanggan</a></li>
+            <li><a href="transaksi.html" class="nav-link">💳 Transaksi</a></li>
+            <li><a href="laporan.html" class="nav-link">📊 Laporan</a></li>
+            <li><a href="pengaturan.html" class="nav-link active">⚙️ Pengaturan</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="page-header">
+        <div class="header-title">
+            <h2>⚙️ Pengaturan Aplikasi</h2>
+            <p>Konfigurasi sambungan endpoint REST API Backend untuk aplikasi SIM-PEL</p>
+        </div>
+    </div>
+
+    <div class="form-card">
+        <div class="form-title">🔗 Konfigurasi Endpoint Backend API</div>
+        <div class="input-group">
+            <label for="apiUrlInput">URL Server Backend (Node.js & Express)</label>
+            <input type="text" id="apiUrlInput" value="http://localhost:3000" placeholder="Contoh: http://localhost:3000">
+        </div>
+        <button class="btn-save" onclick="simpanPengaturan()">💾 Simpan Pengaturan</button>
+    </div>
+
+    <div class="form-card">
+        <div class="form-title">ℹ️ Informasi Sistem & Lab</div>
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 8px;">Aplikasi ini dikembangkan sebagai modul pembelajaran Praktikum Pemrograman Web Berbasis Objek / Framework (PWPB) Kelas XII SMK PGRI 2 Ponorogo.</p>
+        <p style="font-size: 0.9rem; color: var(--text-muted);">Database: <strong>db_toko_besar</strong> | Tabel: <strong>tbl_pelanggan</strong> & <strong>tbl_transaksi</strong></p>
+    </div>
+</div>
+
+<footer>
+    &copy; 2026 SIM Toko Besar - Modul Praktikum PWPB Kelas XII (Fase F) SMK PGRI 2 Ponorogo.
+</footer>
+
+<script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+    menuToggle.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+    });
+
+    // Load saved API url if exists
+    window.addEventListener('DOMContentLoaded', () => {
+        const savedUrl = localStorage.getItem('sim_api_url');
+        if (savedUrl) {
+            document.getElementById('apiUrlInput').value = savedUrl;
+        }
+    });
+
+    function simpanPengaturan() {
+        const urlInput = document.getElementById('apiUrlInput').value.trim();
+        if (!urlInput) {
+            alert('URL Backend tidak boleh kosong!');
+            return;
+        }
+        localStorage.setItem('sim_api_url', urlInput);
+        alert('Pengaturan URL Backend berhasil disimpan!');
+    }
+</script>
+
+</body>
+</html>
